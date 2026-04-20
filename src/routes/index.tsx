@@ -139,7 +139,6 @@ function Index() {
 
             <div className="relative">
               <PhoneMockup />
-
               {/* Floating card: Biometric */}
               <div
                 className="absolute -left-6 md:-left-14 top-20 p-3 rounded-xl border border-border backdrop-blur-xl flex items-center gap-2.5 animate-[float_6s_ease-in-out_infinite]"
