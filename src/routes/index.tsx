@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import appMockup from "@/assets/app-mockup.png";
 import { Button } from "@/components/ui/button";
-import { Shield, Fingerprint, Target, Bell, Palette, Download, Apple, ArrowRight, Sparkles, TrendingUp, CheckCircle2 } from "lucide-react";
+import { Shield, Fingerprint, Target, Bell, Palette, Download, Apple, ArrowRight, Sparkles, TrendingUp, CheckCircle2, Lock, Star, Zap, WifiOff } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 export const Route = createFileRoute("/")({
@@ -37,57 +37,156 @@ function Index() {
 
       {/* Hero */}
       <section
-        className="relative pt-32 pb-24 px-6"
+        className="relative pt-36 pb-32 px-6 overflow-hidden"
         style={{ background: "var(--gradient-hero)" }}
       >
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <span className="inline-flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20">
-              <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-              100% OFFLINE & PRIVATE
+        {/* Ambient orbs */}
+        <div
+          className="pointer-events-none absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full blur-3xl opacity-30"
+          style={{ background: "radial-gradient(circle, var(--brand-glow), transparent 70%)" }}
+        />
+        <div
+          className="pointer-events-none absolute top-1/2 -right-40 h-[500px] w-[500px] rounded-full blur-3xl opacity-20"
+          style={{ background: "radial-gradient(circle, var(--brand-glow), transparent 70%)" }}
+        />
+        {/* Grid overlay */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.04]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)",
+            backgroundSize: "60px 60px",
+            maskImage: "radial-gradient(ellipse at center, black 30%, transparent 70%)",
+          }}
+        />
+
+        <div className="relative max-w-6xl mx-auto grid lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-16 items-center">
+          <div className="text-center lg:text-left">
+            <span className="inline-flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm">
+              <WifiOff className="h-3 w-3" />
+              100% OFFLINE · ZERO TRACKING
             </span>
-            <h1 className="mt-6 text-5xl md:text-7xl font-bold tracking-tight leading-[1.05]">
+            <h1 className="mt-6 text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.02]">
               Master your money.
               <br />
               <span
-                className="bg-clip-text text-transparent"
+                className="bg-clip-text text-transparent inline-block"
                 style={{ backgroundImage: "var(--gradient-text)" }}
               >
                 Keep it absolute.
               </span>
             </h1>
-            <p className="mt-6 text-lg text-muted-foreground max-w-xl leading-relaxed">
-              A beautifully refined approach to personal finance. Achieve your goals with <span className="text-foreground font-medium">zero cloud sync</span>. Complete financial sovereignty, locked behind your biometrics.
+            <p className="mt-6 text-lg text-muted-foreground max-w-xl lg:mx-0 mx-auto leading-relaxed">
+              A beautifully refined approach to personal finance. Achieve your goals with <span className="text-foreground font-medium">zero cloud sync</span> — complete financial sovereignty, locked behind your biometrics.
             </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Button size="lg" className="rounded-full h-12 px-6 gap-2" style={{ boxShadow: "var(--shadow-glow)" }}>
-                <Apple className="h-4 w-4" />
-                Download for Mobile
+
+            <div className="mt-10 flex flex-wrap gap-3 justify-center lg:justify-start">
+              <Button
+                size="lg"
+                className="rounded-full h-14 px-7 gap-2 text-base font-semibold"
+                style={{ boxShadow: "var(--shadow-glow)" }}
+              >
+                <Apple className="h-5 w-5" />
+                Download for iOS
               </Button>
-              <Button size="lg" variant="secondary" className="rounded-full h-12 px-6 gap-2">
-                <Download className="h-4 w-4" />
+              <Button
+                size="lg"
+                variant="secondary"
+                className="rounded-full h-14 px-7 gap-2 text-base font-semibold border border-border"
+              >
+                <Download className="h-5 w-5" />
                 Get on Google Play
               </Button>
             </div>
-            <div className="mt-10 flex items-center gap-6 text-sm text-muted-foreground">
-              <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-primary" /> No account needed</div>
-              <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-primary" /> Local-only data</div>
+
+            {/* Social proof */}
+            <div className="mt-10 flex flex-wrap items-center gap-6 justify-center lg:justify-start">
+              <div className="flex items-center gap-2">
+                <div className="flex -space-x-2">
+                  {["S", "M", "E", "J"].map((c, i) => (
+                    <div
+                      key={i}
+                      className="h-8 w-8 rounded-full bg-primary/20 border-2 border-background grid place-items-center text-xs font-semibold text-primary"
+                    >
+                      {c}
+                    </div>
+                  ))}
+                </div>
+                <div className="text-left">
+                  <div className="flex items-center gap-0.5 text-primary">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="h-3.5 w-3.5 fill-current" />
+                    ))}
+                  </div>
+                  <div className="text-xs text-muted-foreground">4.9 · 12,000+ users</div>
+                </div>
+              </div>
+              <div className="h-8 w-px bg-border hidden sm:block" />
+              <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                <span className="flex items-center gap-1.5"><Lock className="h-3.5 w-3.5 text-primary" /> No account</span>
+                <span className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-primary" /> Free forever</span>
+              </div>
             </div>
           </div>
 
-          {/* Phone mockup */}
-          <div className="relative flex justify-center">
+          {/* Phone mockup with floating cards */}
+          <div className="relative flex justify-center lg:justify-end">
             <div
-              className="absolute inset-0 blur-3xl opacity-60"
-              style={{ background: "radial-gradient(circle at center, var(--brand-glow), transparent 60%)" }}
+              className="absolute inset-0 blur-3xl opacity-70"
+              style={{ background: "radial-gradient(circle at center, var(--brand-glow), transparent 65%)" }}
             />
-            <img
-              src={appMockup}
-              alt="CashBook finance app interface"
-              width={768}
-              height={1280}
-              className="relative max-w-sm w-full drop-shadow-2xl"
-            />
+
+            <div className="relative">
+              <img
+                src={appMockup}
+                alt="CashBook finance app interface"
+                width={768}
+                height={1280}
+                className="relative max-w-xs md:max-w-sm w-full drop-shadow-[0_30px_60px_rgba(0,0,0,0.5)]"
+              />
+
+              {/* Floating card: Biometric */}
+              <div
+                className="absolute -left-6 md:-left-14 top-20 p-3 rounded-xl border border-border backdrop-blur-xl flex items-center gap-2.5 animate-[float_6s_ease-in-out_infinite]"
+                style={{ background: "var(--gradient-card)", boxShadow: "var(--shadow-card)" }}
+              >
+                <div className="h-9 w-9 rounded-lg bg-primary/20 grid place-items-center text-primary">
+                  <Fingerprint className="h-4 w-4" />
+                </div>
+                <div>
+                  <div className="text-xs font-semibold">Face ID locked</div>
+                  <div className="text-[10px] text-muted-foreground">Secure access</div>
+                </div>
+              </div>
+
+              {/* Floating card: Savings */}
+              <div
+                className="absolute -right-4 md:-right-10 top-40 p-3 rounded-xl border border-border backdrop-blur-xl flex items-center gap-2.5 animate-[float_7s_ease-in-out_infinite_reverse]"
+                style={{ background: "var(--gradient-card)", boxShadow: "var(--shadow-card)" }}
+              >
+                <div className="h-9 w-9 rounded-lg bg-primary/20 grid place-items-center text-primary">
+                  <TrendingUp className="h-4 w-4" />
+                </div>
+                <div>
+                  <div className="text-xs font-semibold">+24% saved</div>
+                  <div className="text-[10px] text-muted-foreground">This month</div>
+                </div>
+              </div>
+
+              {/* Floating card: Offline */}
+              <div
+                className="absolute -left-4 md:-left-12 bottom-24 p-3 rounded-xl border border-border backdrop-blur-xl flex items-center gap-2.5 animate-[float_8s_ease-in-out_infinite]"
+                style={{ background: "var(--gradient-card)", boxShadow: "var(--shadow-card)" }}
+              >
+                <div className="h-9 w-9 rounded-lg bg-primary/20 grid place-items-center text-primary">
+                  <Zap className="h-4 w-4" />
+                </div>
+                <div>
+                  <div className="text-xs font-semibold">0 ms sync</div>
+                  <div className="text-[10px] text-muted-foreground">Always offline</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
