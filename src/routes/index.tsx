@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import appMockup from "@/assets/app-mockup.png";
 import { Button } from "@/components/ui/button";
 import { Shield, Fingerprint, Target, Bell, Palette, Download, Apple, ArrowRight, Sparkles, TrendingUp, CheckCircle2 } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -180,6 +181,30 @@ function Index() {
 
       {/* CTA */}
       <section className="py-24 px-6 border-t border-border">
+        <div className="max-w-3xl mx-auto mb-24" id="faq">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">Frequently asked.</h2>
+            <p className="mt-4 text-muted-foreground">Everything you need to know about privacy, pricing and how CashBook works.</p>
+          </div>
+          <Accordion type="single" collapsible className="space-y-3">
+            {faqs.map((f, i) => (
+              <AccordionItem
+                key={i}
+                value={`item-${i}`}
+                className="rounded-2xl border border-border px-6 data-[state=open]:border-primary/40"
+                style={{ background: "var(--gradient-card)" }}
+              >
+                <AccordionTrigger className="text-left font-semibold hover:no-underline py-5">
+                  {f.q}
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed pb-5">
+                  {f.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+
         <div
           className="max-w-4xl mx-auto rounded-3xl p-12 md:p-16 text-center border border-primary/30"
           style={{ background: "var(--gradient-hero)", boxShadow: "var(--shadow-glow)" }}
@@ -225,4 +250,13 @@ const testimonials = [
   { name: "Sarah Chen", role: "Freelance Designer", quote: "CashBook completely changed how I manage my finances. The offline feature gives me peace of mind knowing my data is truly private." },
   { name: "Michael Rodriguez", role: "Small Business Owner", quote: "The biometric lock and SQLite database make this the most secure finance app I've ever used. Perfect for my business expenses." },
   { name: "Emily Watson", role: "Financial Consultant", quote: "I recommend CashBook to all my privacy-conscious clients. The goal tracking features are intuitive and effective." },
+];
+
+const faqs = [
+  { q: "Is my financial data really stored only on my device?", a: "Yes. CashBook uses a local SQLite database on your phone. There are no servers, no accounts, and no cloud sync — your data physically cannot leave your device unless you export it yourself." },
+  { q: "How much does CashBook cost?", a: "CashBook is free to download with all core tracking, goals and biometric features included. A one-time Pro upgrade unlocks custom themes, advanced insights and unlimited goals — no subscriptions, ever." },
+  { q: "What happens to my data if I lose my phone?", a: "Because everything is local, losing your device means losing the data unless you've created an encrypted backup. We provide an optional encrypted export you can save to your own iCloud, Google Drive or local storage." },
+  { q: "Do you collect any analytics or tracking?", a: "No analytics, no telemetry, no third-party SDKs. The app makes zero outbound network requests during normal use. You can verify this in your device's network logs." },
+  { q: "Can I use CashBook on multiple devices?", a: "Each device keeps its own private database. To move between devices, use the encrypted export/import feature — you stay in full control of when and where your data travels." },
+  { q: "Is there a refund policy for the Pro upgrade?", a: "Yes. We honor the standard App Store and Google Play refund windows, no questions asked. If something isn't right, just reach out." },
 ];
