@@ -4,6 +4,7 @@ import { Shield, Fingerprint, Target, Bell, Palette, Download, Apple, ArrowRight
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { PhoneMockup } from "@/components/PhoneMockup";
 import { LiveCounter } from "@/components/LiveCounter";
+import { AppScreensShowcase } from "@/components/AppScreensShowcase";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -186,6 +187,9 @@ function Index() {
       </section>
 
       <LiveCounter />
+
+      {/* App Screenshots Showcase */}
+      <AppScreensShowcase />
 
       {/* Features */}
       <section id="features" className="py-24 px-6 border-t border-border">
