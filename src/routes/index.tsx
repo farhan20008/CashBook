@@ -186,6 +186,8 @@ function Index() {
         </div>
       </section>
 
+      <LiveCounter />
+
       {/* Features */}
       <section id="features" className="py-24 px-6 border-t border-border">
         <div className="max-w-6xl mx-auto">
