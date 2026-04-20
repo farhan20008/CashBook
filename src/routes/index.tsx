@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import appMockup from "@/assets/app-mockup.png";
 import { Button } from "@/components/ui/button";
 import { Shield, Fingerprint, Target, Bell, Palette, Download, Apple, ArrowRight, Sparkles, TrendingUp, CheckCircle2, Lock, Star, Zap, WifiOff } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { PhoneMockup } from "@/components/PhoneMockup";
+import { LiveCounter } from "@/components/LiveCounter";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -137,13 +138,7 @@ function Index() {
             />
 
             <div className="relative">
-              <img
-                src={appMockup}
-                alt="CashBook finance app interface"
-                width={768}
-                height={1280}
-                className="relative max-w-xs md:max-w-sm w-full drop-shadow-[0_30px_60px_rgba(0,0,0,0.5)]"
-              />
+              <PhoneMockup />
 
               {/* Floating card: Biometric */}
               <div
@@ -190,6 +185,8 @@ function Index() {
           </div>
         </div>
       </section>
+
+      <LiveCounter />
 
       {/* Features */}
       <section id="features" className="py-24 px-6 border-t border-border">
