@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import appMockup from "@/assets/app-mockup.png";
 import { Button } from "@/components/ui/button";
 import { Shield, Fingerprint, Target, Bell, Palette, Download, Apple, ArrowRight, Sparkles, TrendingUp, CheckCircle2, Lock, Star, Zap, WifiOff } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { PhoneMockup } from "@/components/PhoneMockup";
+import { LiveCounter } from "@/components/LiveCounter";
 
 export const Route = createFileRoute("/")({
   component: Index,
