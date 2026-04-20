@@ -138,13 +138,7 @@ function Index() {
             />
 
             <div className="relative">
-              <img
-                src={appMockup}
-                alt="CashBook finance app interface"
-                width={768}
-                height={1280}
-                className="relative max-w-xs md:max-w-sm w-full drop-shadow-[0_30px_60px_rgba(0,0,0,0.5)]"
-              />
+              <PhoneMockup />
 
               {/* Floating card: Biometric */}
               <div
