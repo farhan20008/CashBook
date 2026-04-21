@@ -19,6 +19,17 @@ export function AppScreensShowcase() {
   const [paused, setPaused] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  // Detect prefers-reduced-motion
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   // Pause autoplay when offscreen
   useEffect(() => {
@@ -32,14 +43,14 @@ export function AppScreensShowcase() {
     return () => obs.disconnect();
   }, []);
 
-  // Auto-advance every 4s
+  // Auto-advance every 4s — disabled when user prefers reduced motion
   useEffect(() => {
-    if (paused || !inView) return;
+    if (paused || !inView || reducedMotion) return;
     const id = setInterval(() => {
       setActive((a) => (a + 1) % screens.length);
     }, 4000);
     return () => clearInterval(id);
-  }, [paused, inView]);
+  }, [paused, inView, reducedMotion]);
 
   return (
     <section
