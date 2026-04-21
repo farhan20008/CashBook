@@ -1,9 +1,15 @@
-import { Check, X, Sparkles, WifiOff, ShieldCheck, Database, EyeOff } from "lucide-react";
+import { Check, X, Sparkles, WifiOff, ShieldCheck, Database, EyeOff, Info } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 const competitors = ["Mint", "YNAB", "Monarch"];
 
-const proofs = [
-  { icon: Database, title: "Local-first storage", desc: "Every transaction lives in an encrypted SQLite file on your device — never a remote server." },
+const proofs: { icon: typeof Database; title: string; desc: string; tooltip?: string }[] = [
+  {
+    icon: Database,
+    title: "Local-first storage",
+    desc: "Your encrypted SQLite database is stored locally on your device — never uploaded, synced, or copied to a remote server.",
+    tooltip: "SQLite is a single encrypted file kept inside CashBook's private app sandbox on your phone. Only you, unlocked via biometrics, can read it.",
+  },
   { icon: EyeOff, title: "Zero tracking, zero analytics", desc: "No third-party SDKs, no behavioural profiling, no ad IDs. Your spending isn't a data point." },
   { icon: WifiOff, title: "Works fully offline", desc: "Airplane mode, subway, remote cabin — CashBook keeps working because it never needed the cloud." },
   { icon: ShieldCheck, title: "No account, no breach surface", desc: "Nothing to sign up for means nothing to leak. The only key to your data is your biometric." },
