@@ -5,6 +5,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { PhoneMockup } from "@/components/PhoneMockup";
 import { LiveCounter } from "@/components/LiveCounter";
 import { AppScreensShowcase } from "@/components/AppScreensShowcase";
+import { ComparisonTable } from "@/components/ComparisonTable";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -190,6 +191,9 @@ function Index() {
 
       {/* App Screenshots Showcase */}
       <AppScreensShowcase />
+
+      {/* Comparison */}
+      <ComparisonTable />
 
       {/* Features */}
       <section id="features" className="py-24 px-6 border-t border-border">
