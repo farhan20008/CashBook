@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import screenOverview from "@/assets/screen-overview.jpg";
 import screenTransactions from "@/assets/screen-transactions.jpg";
 import screenGoals from "@/assets/screen-goals.jpg";
@@ -15,9 +15,38 @@ const screens = [
 
 export function AppScreensShowcase() {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [inView, setInView] = useState(false);
+
+  // Pause autoplay when offscreen
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.2 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  // Auto-advance every 4s
+  useEffect(() => {
+    if (paused || !inView) return;
+    const id = setInterval(() => {
+      setActive((a) => (a + 1) % screens.length);
+    }, 4000);
+    return () => clearInterval(id);
+  }, [paused, inView]);
 
   return (
-    <section className="py-24 px-6 border-t border-border overflow-hidden">
+    <section
+      ref={sectionRef}
+      className="py-24 px-6 border-t border-border overflow-hidden"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
       <div className="max-w-6xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
@@ -59,21 +88,34 @@ export function AppScreensShowcase() {
                 <div className="relative h-7 bg-foreground/5 flex items-center justify-center">
                   <div className="w-20 h-5 bg-foreground/10 rounded-b-xl" />
                 </div>
-                <img
-                  src={screens[active].src}
-                  alt={`CashBook ${screens[active].label} screen`}
-                  className="w-full aspect-[9/18] object-cover object-top transition-opacity duration-300"
-                />
+                <div className="relative w-full aspect-[9/18] overflow-hidden">
+                  {screens.map((s, i) => (
+                    <img
+                      key={s.label}
+                      src={s.src}
+                      alt={`CashBook ${s.label} screen`}
+                      className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 ease-out ${
+                        active === i
+                          ? "opacity-100 translate-x-0 scale-100"
+                          : i < active
+                            ? "opacity-0 -translate-x-6 scale-95"
+                            : "opacity-0 translate-x-6 scale-95"
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
           </div>
 
           {/* Description */}
           <div className="max-w-md text-center lg:text-left">
-            <h3 className="text-2xl font-bold">{screens[active].label}</h3>
-            <p className="mt-3 text-muted-foreground leading-relaxed text-lg">
-              {screens[active].desc}
-            </p>
+            <div key={active} className="animate-fade-in">
+              <h3 className="text-2xl font-bold">{screens[active].label}</h3>
+              <p className="mt-3 text-muted-foreground leading-relaxed text-lg">
+                {screens[active].desc}
+              </p>
+            </div>
             <div className="mt-6 flex items-center gap-3 justify-center lg:justify-start">
               {screens.map((_, i) => (
                 <button
