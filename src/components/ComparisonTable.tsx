@@ -75,6 +75,7 @@ export function ComparisonTable() {
             </p>
           </div>
           <ul className="space-y-3">
+          <TooltipProvider delayDuration={150}>
             {proofs.map((p) => (
               <li
                 key={p.title}
@@ -84,11 +85,30 @@ export function ComparisonTable() {
                   <p.icon className="h-4 w-4" />
                 </div>
                 <div>
-                  <div className="font-semibold text-sm">{p.title}</div>
+                  <div className="font-semibold text-sm flex items-center gap-1.5">
+                    {p.title}
+                    {p.tooltip && (
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <button
+                            type="button"
+                            aria-label={`More about ${p.title}`}
+                            className="text-muted-foreground hover:text-primary transition-colors"
+                          >
+                            <Info className="h-3.5 w-3.5" />
+                          </button>
+                        </TooltipTrigger>
+                        <TooltipContent side="top" className="max-w-xs text-xs leading-relaxed">
+                          {p.tooltip}
+                        </TooltipContent>
+                      </Tooltip>
+                    )}
+                  </div>
                   <div className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{p.desc}</div>
                 </div>
               </li>
             ))}
+          </TooltipProvider>
           </ul>
         </div>
 
