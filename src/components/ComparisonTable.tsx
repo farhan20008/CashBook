@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Check, X, Sparkles, WifiOff, ShieldCheck, Database, EyeOff, Info, Fingerprint, ArrowRight } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
@@ -7,7 +8,7 @@ const competitors = ["Mint", "YNAB", "Monarch"];
 type Proof = {
   icon: typeof Database;
   title: string;
-  desc: React.ReactNode;
+  desc: ReactNode;
   tooltip?: string;
 };
 
