@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { Lock } from "lucide-react";
 import screenOverview from "@/assets/screen-overview.jpg";
 import screenTransactions from "@/assets/screen-transactions.jpg";
 import screenGoals from "@/assets/screen-goals.jpg";
@@ -103,6 +104,16 @@ export function AppScreensShowcase() {
                       }`}
                     />
                   ))}
+                  {/* Privacy badge — emphasised on Overview screen */}
+                  <div
+                    className={`absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold backdrop-blur-md border border-primary/30 bg-background/80 text-primary shadow-lg transition-all duration-500 ${
+                      active === 0 ? "opacity-100 translate-y-0" : "opacity-70 translate-y-0"
+                    }`}
+                    aria-label="Stored locally on your device"
+                  >
+                    <Lock className="h-3 w-3" aria-hidden="true" />
+                    Stored on this device
+                  </div>
                 </div>
               </div>
             </div>

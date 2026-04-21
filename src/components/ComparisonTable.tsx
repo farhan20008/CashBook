@@ -1,19 +1,53 @@
-import { Check, X, Sparkles, WifiOff, ShieldCheck, Database, EyeOff, Info } from "lucide-react";
+import type { ReactNode } from "react";
+import { Check, X, Sparkles, WifiOff, ShieldCheck, Database, EyeOff, Info, Fingerprint, ArrowRight } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Button } from "@/components/ui/button";
 
 const competitors = ["Mint", "YNAB", "Monarch"];
 
-const proofs: { icon: typeof Database; title: string; desc: string; tooltip?: string }[] = [
+type Proof = {
+  icon: typeof Database;
+  title: string;
+  desc: ReactNode;
+  tooltip?: string;
+};
+
+const proofs: Proof[] = [
   {
     icon: Database,
     title: "Local-first storage",
-    desc: "Your encrypted SQLite database is stored locally on your device — never uploaded, synced, or copied to a remote server.",
-    tooltip: "SQLite is a single encrypted file kept inside CashBook's private app sandbox on your phone. Only you, unlocked via biometrics, can read it.",
+    desc: (
+      <>
+        Your encrypted SQLite database is stored locally on your device — never uploaded, synced, or copied to a remote server. Unlock requires{" "}
+        <BiometricMention />.
+      </>
+    ),
+    tooltip: "SQLite is a single encrypted file kept inside CashBook's private app sandbox on your phone. Only you can read it.",
   },
   { icon: EyeOff, title: "Zero tracking, zero analytics", desc: "No third-party SDKs, no behavioural profiling, no ad IDs. Your spending isn't a data point." },
   { icon: WifiOff, title: "Works fully offline", desc: "Airplane mode, subway, remote cabin — CashBook keeps working because it never needed the cloud." },
   { icon: ShieldCheck, title: "No account, no breach surface", desc: "Nothing to sign up for means nothing to leak. The only key to your data is your biometric." },
 ];
+
+function BiometricMention() {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <button
+          type="button"
+          aria-label="What biometrics CashBook uses to unlock"
+          className="inline-flex items-center gap-1 font-medium text-foreground underline decoration-dotted underline-offset-2 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:text-primary transition-colors"
+        >
+          <Fingerprint className="h-3.5 w-3.5" aria-hidden="true" />
+          biometrics
+        </button>
+      </TooltipTrigger>
+      <TooltipContent side="top" className="max-w-xs text-xs leading-relaxed">
+        Face ID, Touch ID, or your device's fingerprint sensor — the encryption key never leaves your phone's secure enclave.
+      </TooltipContent>
+    </Tooltip>
+  );
+}
 
 const rows: { feature: string; cashbook: boolean | string; others: (boolean | string)[]; highlight?: boolean }[] = [
   { feature: "100% offline — works without internet", cashbook: true, others: [false, false, false], highlight: true },
@@ -93,9 +127,9 @@ export function ComparisonTable() {
                           <button
                             type="button"
                             aria-label={`More about ${p.title}`}
-                            className="text-muted-foreground hover:text-primary transition-colors"
+                            className="inline-flex items-center justify-center h-5 w-5 rounded-full text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                           >
-                            <Info className="h-3.5 w-3.5" />
+                            <Info className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
                         </TooltipTrigger>
                         <TooltipContent side="top" className="max-w-xs text-xs leading-relaxed">
@@ -110,6 +144,56 @@ export function ComparisonTable() {
             ))}
           </TooltipProvider>
           </ul>
+        </div>
+
+        {/* Learn how it works CTA */}
+        <div className="-mt-6 mb-14 flex justify-center">
+          <Button
+            variant="outline"
+            size="lg"
+            className="rounded-full gap-2"
+            onClick={() => {
+              document.getElementById("privacy-how")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+          >
+            Learn how it works
+            <ArrowRight className="h-4 w-4" />
+          </Button>
+        </div>
+
+        {/* Privacy How It Works */}
+        <div id="privacy-how" className="mb-14 scroll-mt-24">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="inline-flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20">
+              <ShieldCheck className="h-3 w-3" />
+              HOW PRIVACY WORKS
+            </span>
+            <h3 className="mt-5 text-3xl md:text-4xl font-bold tracking-tight">
+              Three steps. Zero servers.
+            </h3>
+          </div>
+          <ol className="grid md:grid-cols-3 gap-5">
+            {[
+              { icon: Database, step: "01", title: "Stored locally", desc: "Every transaction is written to an encrypted SQLite file inside CashBook's private app sandbox on your device." },
+              { icon: Fingerprint, step: "02", title: "Unlocked by you", desc: "The encryption key lives in your phone's secure enclave and is only released after Face ID, Touch ID, or fingerprint verification." },
+              { icon: WifiOff, step: "03", title: "Never transmitted", desc: "There is no sync endpoint, no analytics call, no background upload. The app has no idea the internet exists." },
+            ].map((s) => (
+              <li
+                key={s.step}
+                className="p-6 rounded-2xl border border-border"
+                style={{ background: "var(--gradient-card)", boxShadow: "var(--shadow-card)" }}
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="h-10 w-10 rounded-xl bg-primary/15 text-primary grid place-items-center">
+                    <s.icon className="h-5 w-5" />
+                  </div>
+                  <span className="text-xs font-mono text-muted-foreground">{s.step}</span>
+                </div>
+                <h4 className="font-semibold">{s.title}</h4>
+                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
+              </li>
+            ))}
+          </ol>
         </div>
 
         <div
