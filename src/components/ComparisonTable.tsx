@@ -1,6 +1,13 @@
-import { Check, X, Sparkles } from "lucide-react";
+import { Check, X, Sparkles, WifiOff, ShieldCheck, Database, EyeOff } from "lucide-react";
 
 const competitors = ["Mint", "YNAB", "Monarch"];
+
+const proofs = [
+  { icon: Database, title: "Local-first storage", desc: "Every transaction lives in an encrypted SQLite file on your device — never a remote server." },
+  { icon: EyeOff, title: "Zero tracking, zero analytics", desc: "No third-party SDKs, no behavioural profiling, no ad IDs. Your spending isn't a data point." },
+  { icon: WifiOff, title: "Works fully offline", desc: "Airplane mode, subway, remote cabin — CashBook keeps working because it never needed the cloud." },
+  { icon: ShieldCheck, title: "No account, no breach surface", desc: "Nothing to sign up for means nothing to leak. The only key to your data is your biometric." },
+];
 
 const rows: { feature: string; cashbook: boolean | string; others: (boolean | string)[]; highlight?: boolean }[] = [
   { feature: "100% offline — works without internet", cashbook: true, others: [false, false, false], highlight: true },
