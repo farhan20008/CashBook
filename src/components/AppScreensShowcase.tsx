@@ -106,24 +106,27 @@ export function AppScreensShowcase() {
                       key={s.label}
                       src={s.src}
                       alt={`CashBook ${s.label} screen`}
-                      className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 ease-out ${
+                      className={`absolute inset-0 w-full h-full object-cover object-top ease-out ${
+                        reducedMotion ? "transition-opacity duration-200" : "transition-all duration-700"
+                      } ${
                         active === i
                           ? "opacity-100 translate-x-0 scale-100"
-                          : i < active
-                            ? "opacity-0 -translate-x-6 scale-95"
-                            : "opacity-0 translate-x-6 scale-95"
+                          : reducedMotion
+                            ? "opacity-0 translate-x-0 scale-100"
+                            : i < active
+                              ? "opacity-0 -translate-x-6 scale-95"
+                              : "opacity-0 translate-x-6 scale-95"
                       }`}
                     />
                   ))}
-                  {/* Privacy badge — emphasised on Overview screen */}
+                  {/* Privacy badge — WCAG AA contrast via solid popover bg + foreground text */}
                   <div
-                    className={`absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold backdrop-blur-md border border-primary/30 bg-background/80 text-primary shadow-lg transition-all duration-500 ${
-                      active === 0 ? "opacity-100 translate-y-0" : "opacity-70 translate-y-0"
-                    }`}
-                    aria-label="Stored locally on your device"
+                    className={`absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold border-2 border-primary bg-popover text-popover-foreground shadow-lg ${
+                      reducedMotion ? "" : "transition-opacity duration-500"
+                    } ${active === 0 ? "opacity-100" : "opacity-95"}`}
                   >
-                    <Lock className="h-3 w-3" aria-hidden="true" />
-                    Stored on this device
+                    <Lock className="h-3 w-3 text-primary" aria-hidden="true" />
+                    <span>Stored on this device</span>
                   </div>
                 </div>
               </div>
