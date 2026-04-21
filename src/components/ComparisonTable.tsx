@@ -51,6 +51,41 @@ export function ComparisonTable() {
           </p>
         </div>
 
+        {/* Privacy & Offline explainer */}
+        <div
+          className="mb-14 rounded-3xl border border-border p-8 md:p-10 grid md:grid-cols-[1.1fr_1fr] gap-10 items-center"
+          style={{ background: "var(--gradient-card)", boxShadow: "var(--shadow-card)" }}
+        >
+          <div>
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-primary mb-3">
+              <WifiOff className="h-3.5 w-3.5" />
+              PRIVACY & OFFLINE BY DESIGN
+            </div>
+            <h3 className="text-2xl md:text-3xl font-bold tracking-tight">
+              Your money. Your phone. Nothing in between.
+            </h3>
+            <p className="mt-4 text-muted-foreground leading-relaxed">
+              CashBook is built local-first: everything you log lives in an encrypted SQLite database on your device. There's no account to create, no server to breach, and no analytics SDK quietly watching what you spend.
+            </p>
+          </div>
+          <ul className="space-y-3">
+            {proofs.map((p) => (
+              <li
+                key={p.title}
+                className="flex items-start gap-3 p-4 rounded-xl border border-border/60 bg-background/40"
+              >
+                <div className="h-9 w-9 shrink-0 rounded-lg bg-primary/15 text-primary grid place-items-center">
+                  <p.icon className="h-4 w-4" />
+                </div>
+                <div>
+                  <div className="font-semibold text-sm">{p.title}</div>
+                  <div className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{p.desc}</div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         <div
           className="rounded-3xl border border-border overflow-hidden"
           style={{ background: "var(--gradient-card)", boxShadow: "var(--shadow-card)" }}
