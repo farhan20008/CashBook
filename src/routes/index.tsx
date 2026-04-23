@@ -8,6 +8,18 @@ import { AppScreensShowcase } from "@/components/AppScreensShowcase";
 import { ComparisonTable } from "@/components/ComparisonTable";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
+const navbarRevealBaseDelay = 0;
+const navbarRevealStepDelay = 70;
+
+const navbarItems = [
+  { id: "nav-index", label: "Index", href: "#", active: true },
+  { id: "nav-features", label: "Features", href: "#features" },
+  { id: "nav-how", label: "How", href: "#how" },
+  { id: "nav-reviews", label: "Reviews", href: "#testimonials" },
+];
+
+const getNavbarRevealDelay = (index: number) => navbarRevealBaseDelay + index * navbarRevealStepDelay;
+
 export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
@@ -24,7 +36,7 @@ function Index() {
       {/* Nav */}
       <nav className="fixed top-4 inset-x-0 z-50 px-4">
         <div className="mx-auto flex h-14 w-full max-w-3xl items-center justify-between rounded-full border border-border bg-popover/80 px-2.5 text-popover-foreground shadow-lg backdrop-blur-xl">
-          <ScrollReveal id="nav-brand" delay={0}>
+          <ScrollReveal id="nav-brand" delay={getNavbarRevealDelay(0)}>
             <a href="#" className="flex items-center gap-2 rounded-full pl-1 pr-3 text-sm font-semibold tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               <span className="grid h-8 w-8 place-items-center rounded-full bg-primary text-primary-foreground">
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
@@ -34,20 +46,22 @@ function Index() {
             </a>
           </ScrollReveal>
           <div className="hidden h-8 items-center border-l border-border pl-2 md:flex">
-            <ScrollReveal id="nav-index" delay={70}>
-              <a href="#" className="rounded-full bg-primary/15 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-primary/20">Index</a>
-            </ScrollReveal>
-            <ScrollReveal id="nav-features" delay={120}>
-              <a href="#features" className="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">Features</a>
-            </ScrollReveal>
-            <ScrollReveal id="nav-how" delay={170}>
-              <a href="#how" className="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">How</a>
-            </ScrollReveal>
-            <ScrollReveal id="nav-reviews" delay={220}>
-              <a href="#testimonials" className="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">Reviews</a>
-            </ScrollReveal>
+            {navbarItems.map((item, index) => (
+              <ScrollReveal key={item.id} id={item.id} delay={getNavbarRevealDelay(index + 1)}>
+                <a
+                  href={item.href}
+                  className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                    item.active
+                      ? "bg-primary/15 text-foreground hover:bg-primary/20"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              </ScrollReveal>
+            ))}
           </div>
-          <ScrollReveal id="nav-app-button" delay={270}>
+          <ScrollReveal id="nav-app-button" delay={getNavbarRevealDelay(navbarItems.length + 1)}>
             <Button aria-label="Get the app" size="icon" className="h-9 w-9 rounded-full border border-border bg-primary/15 text-primary hover:bg-primary hover:text-primary-foreground">
               <Bug className="h-4 w-4" aria-hidden="true" />
             </Button>
