@@ -2,6 +2,7 @@ import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/r
 
 import appCss from "../styles.css?url";
 import { CursorGlow } from "../components/CursorGlow";
+import { ScrollAnimationControls, ScrollAnimationProvider, ScrollRevealDevOverlay } from "../components/ScrollAnimationSettings";
 
 function NotFoundComponent() {
   return (
@@ -67,9 +68,11 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   return (
-    <>
+    <ScrollAnimationProvider>
       <CursorGlow />
+      <ScrollAnimationControls />
+      <ScrollRevealDevOverlay />
       <Outlet />
-    </>
+    </ScrollAnimationProvider>
   );
 }
