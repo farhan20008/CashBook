@@ -1,4 +1,5 @@
-import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { useScrollAnimationSettings } from "@/components/ScrollAnimationSettings";
 
 type ScrollRevealProps = {
   children: ReactNode;
@@ -10,11 +11,27 @@ type ScrollRevealProps = {
 
 export function ScrollReveal({ children, className = "", delay = 0, id, style }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const generatedId = useId();
+  const revealId = id ?? generatedId;
+  const { animationsEnabled, registerReveal, unregisterReveal } = useScrollAnimationSettings();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+
+    registerReveal(revealId, { label: id ?? revealId.replace(/:/g, ""), visible });
+    return () => unregisterReveal(revealId);
+  }, [id, registerReveal, revealId, unregisterReveal, visible]);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    if (!animationsEnabled) {
+      setVisible(true);
+      return;
+    }
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion) {
@@ -34,7 +51,7 @@ export function ScrollReveal({ children, className = "", delay = 0, id, style }:
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [animationsEnabled]);
 
   return (
     <div
