@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Check, X, Sparkles, WifiOff, ShieldCheck, Database, EyeOff, Info, Fingerprint, ArrowRight } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 const competitors = ["Mint", "YNAB", "Monarch"];
 
@@ -75,7 +76,7 @@ export function ComparisonTable() {
   return (
     <section className="py-24 px-6 border-t border-border">
       <div className="max-w-5xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <ScrollReveal className="text-center max-w-2xl mx-auto mb-16">
           <span className="inline-flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20">
             <Sparkles className="h-3 w-3" />
             HOW WE COMPARE
@@ -89,10 +90,10 @@ export function ComparisonTable() {
           <p className="mt-4 text-muted-foreground">
             Most finance apps need your bank login, your email, and a server to phone home. CashBook needs none of that.
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* Privacy & Offline explainer */}
-        <div
+        <ScrollReveal
           className="mb-14 rounded-3xl border border-border p-8 md:p-10 grid md:grid-cols-[1.1fr_1fr] gap-10 items-center"
           style={{ background: "var(--gradient-card)", boxShadow: "var(--shadow-card)" }}
         >
@@ -144,7 +145,7 @@ export function ComparisonTable() {
             ))}
           </TooltipProvider>
           </ul>
-        </div>
+        </ScrollReveal>
 
         {/* Learn how it works CTA */}
         <div className="-mt-6 mb-14 flex justify-center">
@@ -162,7 +163,7 @@ export function ComparisonTable() {
         </div>
 
         {/* Privacy How It Works */}
-        <div id="privacy-how" className="mb-14 scroll-mt-24">
+        <ScrollReveal id="privacy-how" className="mb-14 scroll-mt-24">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="inline-flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20">
               <ShieldCheck className="h-3 w-3" />
@@ -194,7 +195,7 @@ export function ComparisonTable() {
               </li>
             ))}
           </ol>
-        </div>
+        </ScrollReveal>
 
         <div
           className="rounded-3xl border border-border overflow-hidden"
