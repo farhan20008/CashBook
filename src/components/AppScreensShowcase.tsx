@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Lock } from "lucide-react";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import screenOverview from "@/assets/screen-overview.jpg";
 import screenTransactions from "@/assets/screen-transactions.jpg";
 import screenGoals from "@/assets/screen-goals.jpg";
@@ -60,14 +61,14 @@ export function AppScreensShowcase() {
       onMouseLeave={() => setPaused(false)}
     >
       <div className="max-w-6xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <ScrollReveal className="text-center max-w-2xl mx-auto mb-16">
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
             See it in action.
           </h2>
           <p className="mt-4 text-muted-foreground">
             Real screens from CashBook — beautifully designed, thoughtfully simple.
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* Tab buttons */}
         <div className="flex flex-wrap justify-center gap-2 mb-12">
@@ -87,7 +88,7 @@ export function AppScreensShowcase() {
         </div>
 
         {/* Phone frame + description */}
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16 justify-center">
+        <ScrollReveal className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16 justify-center" delay={120}>
           {/* Phone frame */}
           <div className="relative flex-shrink-0">
             <div
@@ -153,7 +154,7 @@ export function AppScreensShowcase() {
               ))}
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );
