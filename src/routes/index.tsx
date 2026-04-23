@@ -24,22 +24,34 @@ function Index() {
       {/* Nav */}
       <nav className="fixed top-4 inset-x-0 z-50 px-4">
         <div className="mx-auto flex h-14 w-full max-w-3xl items-center justify-between rounded-full border border-border bg-popover/80 px-2.5 text-popover-foreground shadow-lg backdrop-blur-xl">
-          <a href="#" className="flex items-center gap-2 rounded-full pl-1 pr-3 text-sm font-semibold tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-primary text-primary-foreground">
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <span>CashBook</span>
-            <span className="text-primary" aria-hidden="true">–</span>
-          </a>
+          <ScrollReveal id="nav-brand" delay={0}>
+            <a href="#" className="flex items-center gap-2 rounded-full pl-1 pr-3 text-sm font-semibold tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-primary text-primary-foreground">
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <span>CashBook</span>
+              <span className="text-primary" aria-hidden="true">–</span>
+            </a>
+          </ScrollReveal>
           <div className="hidden h-8 items-center border-l border-border pl-2 md:flex">
-            <a href="#" className="rounded-full bg-primary/15 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-primary/20">Index</a>
-            <a href="#features" className="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">Features</a>
-            <a href="#how" className="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">How</a>
-            <a href="#testimonials" className="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">Reviews</a>
+            <ScrollReveal id="nav-index" delay={70}>
+              <a href="#" className="rounded-full bg-primary/15 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-primary/20">Index</a>
+            </ScrollReveal>
+            <ScrollReveal id="nav-features" delay={120}>
+              <a href="#features" className="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">Features</a>
+            </ScrollReveal>
+            <ScrollReveal id="nav-how" delay={170}>
+              <a href="#how" className="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">How</a>
+            </ScrollReveal>
+            <ScrollReveal id="nav-reviews" delay={220}>
+              <a href="#testimonials" className="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">Reviews</a>
+            </ScrollReveal>
           </div>
-          <Button aria-label="Get the app" size="icon" className="h-9 w-9 rounded-full border border-border bg-primary/15 text-primary hover:bg-primary hover:text-primary-foreground">
-            <Bug className="h-4 w-4" aria-hidden="true" />
-          </Button>
+          <ScrollReveal id="nav-app-button" delay={270}>
+            <Button aria-label="Get the app" size="icon" className="h-9 w-9 rounded-full border border-border bg-primary/15 text-primary hover:bg-primary hover:text-primary-foreground">
+              <Bug className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          </ScrollReveal>
         </div>
       </nav>
 
