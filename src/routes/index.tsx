@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { type MouseEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Shield, Fingerprint, Target, Bell, Palette, Download, Apple, ArrowRight, Sparkles, TrendingUp, CheckCircle2, Lock, Star, Zap, WifiOff, Bug } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -31,6 +32,25 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const handleNavbarAnchorClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    event.preventDefault();
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const behavior: ScrollBehavior = prefersReducedMotion ? "auto" : "smooth";
+
+    if (href === "#") {
+      window.history.pushState(null, "", window.location.pathname);
+      window.scrollTo({ top: 0, behavior });
+      return;
+    }
+
+    const section = document.getElementById(href.slice(1));
+    if (!section) return;
+
+    window.history.pushState(null, "", href);
+    section.scrollIntoView({ behavior, block: "start" });
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       {/* Nav */}
