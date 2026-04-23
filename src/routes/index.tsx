@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { type MouseEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Shield, Fingerprint, Target, Bell, Palette, Download, Apple, ArrowRight, Sparkles, TrendingUp, CheckCircle2, Lock, Star, Zap, WifiOff, Bug } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -31,6 +32,25 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const handleNavbarAnchorClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    event.preventDefault();
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const behavior: ScrollBehavior = prefersReducedMotion ? "auto" : "smooth";
+
+    if (href === "#") {
+      window.history.pushState(null, "", window.location.pathname);
+      window.scrollTo({ top: 0, behavior });
+      return;
+    }
+
+    const section = document.getElementById(href.slice(1));
+    if (!section) return;
+
+    window.history.pushState(null, "", href);
+    section.scrollIntoView({ behavior, block: "start" });
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       {/* Nav */}
@@ -50,6 +70,7 @@ function Index() {
               <ScrollReveal key={item.id} id={item.id} delay={getNavbarRevealDelay(index + 1)}>
                 <a
                   href={item.href}
+                  onClick={(event) => handleNavbarAnchorClick(event, item.href)}
                   className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
                     item.active
                       ? "bg-primary/15 text-foreground hover:bg-primary/20"
@@ -227,7 +248,7 @@ function Index() {
       <ComparisonTable />
 
       {/* Features */}
-      <section id="features" className="py-24 px-6 border-t border-border">
+      <section id="features" className="scroll-mt-24 py-24 px-6 border-t border-border">
         <div className="max-w-6xl mx-auto">
           <ScrollReveal className="max-w-2xl">
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
@@ -256,7 +277,7 @@ function Index() {
       </section>
 
       {/* How it works */}
-      <section id="how" className="py-24 px-6 border-t border-border">
+      <section id="how" className="scroll-mt-24 py-24 px-6 border-t border-border">
         <div className="max-w-4xl mx-auto">
           <ScrollReveal className="text-center">
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight">How it works.</h2>
@@ -292,7 +313,7 @@ function Index() {
       </section>
 
       {/* Testimonials */}
-      <section id="testimonials" className="py-24 px-6 border-t border-border">
+      <section id="testimonials" className="scroll-mt-24 py-24 px-6 border-t border-border">
         <div className="max-w-6xl mx-auto">
           <ScrollReveal>
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-center">Trusted by privacy enthusiasts.</h2>
