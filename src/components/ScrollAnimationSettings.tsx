@@ -79,8 +79,15 @@ export function ScrollAnimationControls() {
 
 export function ScrollRevealDevOverlay() {
   const { revealStatuses } = useScrollAnimationSettings();
+  const [showDevOverlay, setShowDevOverlay] = useState(false);
   const statuses = Object.entries(revealStatuses);
   const visibleCount = statuses.filter(([, status]) => status.visible).length;
+
+  useEffect(() => {
+    setShowDevOverlay(new URLSearchParams(window.location.search).get("debugScrollReveal") === "true");
+  }, []);
+
+  if (!showDevOverlay) return null;
 
   return (
     <aside className="fixed bottom-4 right-4 z-[60] w-72 rounded-2xl border border-border bg-popover/95 p-4 text-popover-foreground shadow-lg backdrop-blur-md" aria-label="ScrollReveal developer overlay">
