@@ -228,15 +228,15 @@ function Index() {
       {/* How it works */}
       <section id="how" className="py-24 px-6 border-t border-border">
         <div className="max-w-4xl mx-auto">
-          <div className="text-center">
+          <ScrollReveal className="text-center">
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight">How it works.</h2>
             <p className="mt-4 text-muted-foreground">Simple to start. Powerful to use. Completely offline.</p>
-          </div>
+          </ScrollReveal>
           <div className="mt-16 relative">
             <div className="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary/40 to-transparent hidden md:block" />
             <div className="space-y-6">
               {steps.map((s, i) => (
-                <div key={s.title} className={`md:grid md:grid-cols-2 md:gap-8 items-center ${i % 2 ? "md:[&>div:first-child]:order-2" : ""}`}>
+                <ScrollReveal key={s.title} delay={i * 90} className={`md:grid md:grid-cols-2 md:gap-8 items-center ${i % 2 ? "md:[&>div:first-child]:order-2" : ""}`}>
                   <div className={i % 2 ? "md:text-left" : "md:text-right"}>
                     <div
                       className="inline-block p-6 rounded-2xl border border-border text-left"
@@ -254,7 +254,7 @@ function Index() {
                       {i + 1}
                     </div>
                   </div>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>
@@ -264,10 +264,12 @@ function Index() {
       {/* Testimonials */}
       <section id="testimonials" className="py-24 px-6 border-t border-border">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-center">Trusted by privacy enthusiasts.</h2>
+          <ScrollReveal>
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-center">Trusted by privacy enthusiasts.</h2>
+          </ScrollReveal>
           <div className="mt-16 grid md:grid-cols-3 gap-5">
-            {testimonials.map((t) => (
-              <div key={t.name} className="p-8 rounded-2xl border border-border" style={{ background: "var(--gradient-card)" }}>
+            {testimonials.map((t, i) => (
+              <ScrollReveal key={t.name} delay={i * 90} className="p-8 rounded-2xl border border-border" style={{ background: "var(--gradient-card)" }}>
                 <p className="text-sm leading-relaxed text-foreground/90">"{t.quote}"</p>
                 <div className="mt-6 flex items-center gap-3">
                   <div className="h-10 w-10 rounded-full bg-primary/20 grid place-items-center text-primary font-semibold">
@@ -278,7 +280,7 @@ function Index() {
                     <div className="text-xs text-muted-foreground">{t.role}</div>
                   </div>
                 </div>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
