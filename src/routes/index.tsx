@@ -8,17 +8,17 @@ import { AppScreensShowcase } from "@/components/AppScreensShowcase";
 import { ComparisonTable } from "@/components/ComparisonTable";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
-const navbarRevealBaseDelay = 0;
-const navbarRevealStepDelay = 70;
+export const navbarRevealBaseDelay = 0;
+export const navbarRevealStepDelay = 70;
 
-const navbarItems = [
+export const navbarItems = [
   { id: "nav-index", label: "Index", href: "#", active: true },
   { id: "nav-features", label: "Features", href: "#features" },
   { id: "nav-how", label: "How", href: "#how" },
   { id: "nav-reviews", label: "Reviews", href: "#testimonials" },
 ];
 
-const getNavbarRevealDelay = (index: number) => navbarRevealBaseDelay + index * navbarRevealStepDelay;
+export const getNavbarRevealDelay = (index: number) => navbarRevealBaseDelay + index * navbarRevealStepDelay;
 
 export const Route = createFileRoute("/")({
   component: Index,
