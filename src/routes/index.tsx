@@ -6,6 +6,7 @@ import { PhoneMockup } from "@/components/PhoneMockup";
 import { LiveCounter } from "@/components/LiveCounter";
 import { AppScreensShowcase } from "@/components/AppScreensShowcase";
 import { ComparisonTable } from "@/components/ComparisonTable";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -64,7 +65,7 @@ function Index() {
         />
 
         <div className="relative max-w-6xl mx-auto grid lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-16 items-center">
-          <div className="text-center lg:text-left">
+          <ScrollReveal className="text-center lg:text-left">
             <span className="inline-flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm">
               <WifiOff className="h-3 w-3" />
               100% OFFLINE · ZERO TRACKING
@@ -130,10 +131,10 @@ function Index() {
                 <span className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-primary" /> Free forever</span>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Phone mockup with floating cards */}
-          <div className="relative flex justify-center lg:justify-end">
+          <ScrollReveal className="relative flex justify-center lg:justify-end" delay={120}>
             <div
               className="absolute inset-0 blur-3xl opacity-70"
               style={{ background: "radial-gradient(circle at center, var(--brand-glow), transparent 65%)" }}
@@ -183,7 +184,7 @@ function Index() {
                 </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -198,17 +199,18 @@ function Index() {
       {/* Features */}
       <section id="features" className="py-24 px-6 border-t border-border">
         <div className="max-w-6xl mx-auto">
-          <div className="max-w-2xl">
+          <ScrollReveal className="max-w-2xl">
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
               Refined features.
               <br />
               <span className="bg-clip-text text-transparent" style={{ backgroundImage: "var(--gradient-text)" }}>Purposefully built.</span>
             </h2>
-          </div>
+          </ScrollReveal>
           <div className="mt-16 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {features.map((f) => (
-              <div
+            {features.map((f, i) => (
+              <ScrollReveal
                 key={f.title}
+                delay={i * 70}
                 className="group relative p-8 rounded-2xl border border-border transition-[transform,box-shadow] hover:-translate-y-1"
                 style={{ background: "var(--gradient-card)", boxShadow: "var(--shadow-card)" }}
               >
@@ -217,7 +219,7 @@ function Index() {
                 </div>
                 <h3 className="font-semibold text-lg">{f.title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
