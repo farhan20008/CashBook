@@ -14,7 +14,11 @@ export function ScrollReveal({ children, className = "", delay = 0, id, style }:
   const generatedId = useId();
   const revealId = id ?? generatedId;
   const { animationsEnabled, registerReveal, unregisterReveal } = useScrollAnimationSettings();
-  const [visible, setVisible] = useState(false);
+  // Start visible so SSR / no-JS / hydration-failure users still see content.
+  // Will be set to false once on the client if animations are enabled, then
+  // the observer transitions back to visible when in view.
+  const [visible, setVisible] = useState(true);
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -27,6 +31,7 @@ export function ScrollReveal({ children, className = "", delay = 0, id, style }:
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    setHydrated(true);
 
     if (!animationsEnabled) {
       setVisible(true);
@@ -38,6 +43,16 @@ export function ScrollReveal({ children, className = "", delay = 0, id, style }:
       setVisible(true);
       return;
     }
+
+    // If element is already in view at mount, keep visible immediately.
+    const rect = el.getBoundingClientRect();
+    const inView = rect.top < window.innerHeight && rect.bottom > 0;
+    if (inView) {
+      setVisible(true);
+      return;
+    }
+
+    setVisible(false);
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -52,6 +67,9 @@ export function ScrollReveal({ children, className = "", delay = 0, id, style }:
     observer.observe(el);
     return () => observer.disconnect();
   }, [animationsEnabled]);
+
+  // Avoid touching `hydrated` lint warning
+  void hydrated;
 
   return (
     <div
