@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { type MouseEvent } from "react";
+import { type MouseEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Shield, Fingerprint, Target, Bell, Palette, Download, Apple, ArrowRight, Sparkles, TrendingUp, CheckCircle2, Lock, Star, Zap, WifiOff, Bug } from "lucide-react";
+import { Shield, Fingerprint, Target, Bell, Palette, Download, Apple, ArrowRight, Sparkles, TrendingUp, CheckCircle2, Lock, Star, Zap, WifiOff, Bug, Menu } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { PhoneMockup } from "@/components/PhoneMockup";
 import { LiveCounter } from "@/components/LiveCounter";
 import { AppScreensShowcase } from "@/components/AppScreensShowcase";
@@ -32,6 +33,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const handleNavbarAnchorClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
     event.preventDefault();
 
@@ -41,28 +43,33 @@ function Index() {
     if (href === "#") {
       window.history.pushState(null, "", window.location.pathname);
       window.scrollTo({ top: 0, behavior });
+      setMobileMenuOpen(false);
       return;
     }
 
     const section = document.getElementById(href.slice(1));
-    if (!section) return;
+    if (!section) {
+      setMobileMenuOpen(false);
+      return;
+    }
 
     window.history.pushState(null, "", href);
     section.scrollIntoView({ behavior, block: "start" });
+    setMobileMenuOpen(false);
   };
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       {/* Nav */}
-      <nav className="fixed top-4 inset-x-0 z-50 px-4">
-        <div className="mx-auto flex h-14 w-full max-w-3xl items-center justify-between rounded-full border border-border bg-popover/80 px-2.5 text-popover-foreground shadow-lg backdrop-blur-xl">
+      <nav className="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-4">
+        <div className="mx-auto flex h-14 w-full max-w-3xl items-center justify-between rounded-full border border-border bg-popover/80 pl-2.5 pr-2 text-popover-foreground shadow-lg backdrop-blur-xl">
           <ScrollReveal id="nav-brand" delay={getNavbarRevealDelay(0)}>
             <a href="#" className="flex items-center gap-2 rounded-full pl-1 pr-3 text-sm font-semibold tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               <span className="grid h-8 w-8 place-items-center rounded-full bg-primary text-primary-foreground">
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
               </span>
               <span>CashBook</span>
-              <span className="text-primary" aria-hidden="true">–</span>
+              <span className="text-primary hidden sm:inline" aria-hidden="true">–</span>
             </a>
           </ScrollReveal>
           <div className="hidden h-8 items-center border-l border-border pl-2 md:flex">
@@ -82,17 +89,52 @@ function Index() {
               </ScrollReveal>
             ))}
           </div>
-          <ScrollReveal id="nav-app-button" delay={getNavbarRevealDelay(navbarItems.length + 1)}>
-            <Button aria-label="Get the app" size="icon" className="h-9 w-9 rounded-full border border-border bg-primary/15 text-primary hover:bg-primary hover:text-primary-foreground">
-              <Bug className="h-4 w-4" aria-hidden="true" />
-            </Button>
-          </ScrollReveal>
+          <div className="flex items-center gap-1.5">
+            <ScrollReveal id="nav-app-button" delay={getNavbarRevealDelay(navbarItems.length + 1)}>
+              <Button aria-label="Get the app" size="icon" className="h-9 w-9 rounded-full border border-border bg-primary/15 text-primary hover:bg-primary hover:text-primary-foreground">
+                <Bug className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </ScrollReveal>
+            <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+              <SheetTrigger asChild>
+                <Button
+                  aria-label="Open menu"
+                  size="icon"
+                  variant="ghost"
+                  className="h-9 w-9 rounded-full border border-border text-foreground md:hidden"
+                >
+                  <Menu className="h-4 w-4" aria-hidden="true" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[80vw] max-w-xs">
+                <SheetHeader>
+                  <SheetTitle>Menu</SheetTitle>
+                </SheetHeader>
+                <nav className="mt-6 flex flex-col gap-1">
+                  {navbarItems.map((item) => (
+                    <a
+                      key={item.id}
+                      href={item.href}
+                      onClick={(event) => handleNavbarAnchorClick(event, item.href)}
+                      className={`rounded-xl px-4 py-3 text-base font-medium transition-colors ${
+                        item.active
+                          ? "bg-primary/15 text-foreground"
+                          : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                      }`}
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </nav>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </nav>
 
       {/* Hero */}
       <section
-        className="relative pt-36 pb-32 px-6 overflow-hidden"
+        className="relative pt-32 sm:pt-36 pb-20 sm:pb-32 px-4 sm:px-6 overflow-hidden"
         style={{ background: "var(--gradient-hero)" }}
       >
         {/* Ambient orbs */}
@@ -115,13 +157,13 @@ function Index() {
           }}
         />
 
-        <div className="relative max-w-6xl mx-auto grid lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-16 items-center">
+        <div className="relative max-w-6xl mx-auto grid lg:grid-cols-[1.1fr_1fr] gap-10 sm:gap-12 lg:gap-16 items-center">
           <ScrollReveal className="text-center lg:text-left">
             <span className="inline-flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm">
               <WifiOff className="h-3 w-3" />
               100% OFFLINE · ZERO TRACKING
             </span>
-            <h1 className="mt-6 text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.02]">
+            <h1 className="mt-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05]">
               Master your money.
               <br />
               <span
@@ -131,14 +173,14 @@ function Index() {
                 Keep it absolute.
               </span>
             </h1>
-            <p className="mt-6 text-lg text-muted-foreground max-w-xl lg:mx-0 mx-auto leading-relaxed">
+            <p className="mt-6 text-base sm:text-lg text-muted-foreground max-w-xl lg:mx-0 mx-auto leading-relaxed">
               A beautifully refined approach to personal finance. Achieve your goals with <span className="text-foreground font-medium">zero cloud sync</span> — complete financial sovereignty, locked behind your biometrics.
             </p>
 
-            <div className="mt-10 flex flex-wrap gap-3 justify-center lg:justify-start">
+            <div className="mt-8 sm:mt-10 flex flex-wrap gap-3 justify-center lg:justify-start">
               <Button
                 size="lg"
-                className="rounded-full h-14 px-7 gap-2 text-base font-semibold"
+                className="rounded-full h-12 sm:h-14 px-6 sm:px-7 gap-2 text-sm sm:text-base font-semibold"
                 style={{ boxShadow: "var(--shadow-glow)" }}
               >
                 <Apple className="h-5 w-5" />
@@ -147,7 +189,7 @@ function Index() {
               <Button
                 size="lg"
                 variant="secondary"
-                className="rounded-full h-14 px-7 gap-2 text-base font-semibold border border-border"
+                className="rounded-full h-12 sm:h-14 px-6 sm:px-7 gap-2 text-sm sm:text-base font-semibold border border-border"
               >
                 <Download className="h-5 w-5" />
                 Get on Google Play
@@ -195,7 +237,7 @@ function Index() {
               <PhoneMockup />
               {/* Floating card: Biometric */}
               <div
-                className="absolute -left-6 md:-left-14 top-20 p-3 rounded-xl border border-border backdrop-blur-xl flex items-center gap-2.5 animate-[float_6s_ease-in-out_infinite]"
+                className="absolute -left-2 sm:-left-6 md:-left-14 top-16 sm:top-20 p-2.5 sm:p-3 rounded-xl border border-border backdrop-blur-xl flex items-center gap-2.5 animate-[float_6s_ease-in-out_infinite]"
                 style={{ background: "var(--gradient-card)", boxShadow: "var(--shadow-card)" }}
               >
                 <div className="h-9 w-9 rounded-lg bg-primary/20 grid place-items-center text-primary">
@@ -209,7 +251,7 @@ function Index() {
 
               {/* Floating card: Savings */}
               <div
-                className="absolute -right-4 md:-right-10 top-40 p-3 rounded-xl border border-border backdrop-blur-xl flex items-center gap-2.5 animate-[float_7s_ease-in-out_infinite_reverse]"
+                className="absolute -right-2 sm:-right-4 md:-right-10 top-36 sm:top-40 p-2.5 sm:p-3 rounded-xl border border-border backdrop-blur-xl flex items-center gap-2.5 animate-[float_7s_ease-in-out_infinite_reverse]"
                 style={{ background: "var(--gradient-card)", boxShadow: "var(--shadow-card)" }}
               >
                 <div className="h-9 w-9 rounded-lg bg-primary/20 grid place-items-center text-primary">
@@ -223,7 +265,7 @@ function Index() {
 
               {/* Floating card: Offline */}
               <div
-                className="absolute -left-4 md:-left-12 bottom-24 p-3 rounded-xl border border-border backdrop-blur-xl flex items-center gap-2.5 animate-[float_8s_ease-in-out_infinite]"
+                className="absolute -left-2 sm:-left-4 md:-left-12 bottom-20 sm:bottom-24 p-2.5 sm:p-3 rounded-xl border border-border backdrop-blur-xl flex items-center gap-2.5 animate-[float_8s_ease-in-out_infinite]"
                 style={{ background: "var(--gradient-card)", boxShadow: "var(--shadow-card)" }}
               >
                 <div className="h-9 w-9 rounded-lg bg-primary/20 grid place-items-center text-primary">
@@ -248,21 +290,21 @@ function Index() {
       <ComparisonTable />
 
       {/* Features */}
-      <section id="features" className="scroll-mt-24 py-24 px-6 border-t border-border">
+      <section id="features" className="scroll-mt-24 py-16 sm:py-24 px-4 sm:px-6 border-t border-border">
         <div className="max-w-6xl mx-auto">
           <ScrollReveal className="max-w-2xl">
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
               Refined features.
               <br />
               <span className="bg-clip-text text-transparent" style={{ backgroundImage: "var(--gradient-text)" }}>Purposefully built.</span>
             </h2>
           </ScrollReveal>
-          <div className="mt-16 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="mt-12 sm:mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {features.map((f, i) => (
               <ScrollReveal
                 key={f.title}
                 delay={i * 70}
-                className="group relative p-8 rounded-2xl border border-border transition-[transform,box-shadow] hover:-translate-y-1"
+                className="group relative p-6 sm:p-8 rounded-2xl border border-border transition-[transform,box-shadow] hover:-translate-y-1"
                 style={{ background: "var(--gradient-card)", boxShadow: "var(--shadow-card)" }}
               >
                 <div className="h-11 w-11 rounded-xl bg-primary/15 text-primary grid place-items-center mb-5 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
@@ -277,10 +319,10 @@ function Index() {
       </section>
 
       {/* How it works */}
-      <section id="how" className="scroll-mt-24 py-24 px-6 border-t border-border">
+      <section id="how" className="scroll-mt-24 py-16 sm:py-24 px-4 sm:px-6 border-t border-border">
         <div className="max-w-4xl mx-auto">
           <ScrollReveal className="text-center">
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">How it works.</h2>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">How it works.</h2>
             <p className="mt-4 text-muted-foreground">Simple to start. Powerful to use. Completely offline.</p>
           </ScrollReveal>
           <div className="mt-16 relative">
@@ -313,14 +355,14 @@ function Index() {
       </section>
 
       {/* Testimonials */}
-      <section id="testimonials" className="scroll-mt-24 py-24 px-6 border-t border-border">
+      <section id="testimonials" className="scroll-mt-24 py-16 sm:py-24 px-4 sm:px-6 border-t border-border">
         <div className="max-w-6xl mx-auto">
           <ScrollReveal>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-center">Trusted by privacy enthusiasts.</h2>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-center">Trusted by privacy enthusiasts.</h2>
           </ScrollReveal>
-          <div className="mt-16 grid md:grid-cols-3 gap-5">
+          <div className="mt-12 sm:mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {testimonials.map((t, i) => (
-              <ScrollReveal key={t.name} delay={i * 90} className="p-8 rounded-2xl border border-border" style={{ background: "var(--gradient-card)" }}>
+              <ScrollReveal key={t.name} delay={i * 90} className="p-6 sm:p-8 rounded-2xl border border-border" style={{ background: "var(--gradient-card)" }}>
                 <p className="text-sm leading-relaxed text-foreground/90">"{t.quote}"</p>
                 <div className="mt-6 flex items-center gap-3">
                   <div className="h-10 w-10 rounded-full bg-primary/20 grid place-items-center text-primary font-semibold">
@@ -338,10 +380,10 @@ function Index() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 px-6 border-t border-border">
+      <section className="py-16 sm:py-24 px-4 sm:px-6 border-t border-border">
         <div className="max-w-3xl mx-auto mb-24" id="faq">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">Frequently asked.</h2>
+          <div className="text-center mb-10 sm:mb-12">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">Frequently asked.</h2>
             <p className="mt-4 text-muted-foreground">Everything you need to know about privacy, pricing and how CashBook works.</p>
           </div>
           <Accordion type="single" collapsible className="space-y-3">
@@ -349,7 +391,7 @@ function Index() {
               <AccordionItem
                 key={i}
                 value={`item-${i}`}
-                className="rounded-2xl border border-border px-6 data-[state=open]:border-primary/40"
+                className="rounded-2xl border border-border px-4 sm:px-6 data-[state=open]:border-primary/40"
                 style={{ background: "var(--gradient-card)" }}
               >
                 <AccordionTrigger className="text-left font-semibold hover:no-underline py-5">
@@ -364,10 +406,10 @@ function Index() {
         </div>
 
         <div
-          className="max-w-4xl mx-auto rounded-3xl p-12 md:p-16 text-center border border-primary/30"
+          className="max-w-4xl mx-auto rounded-3xl p-8 sm:p-12 md:p-16 text-center border border-primary/30"
           style={{ background: "var(--gradient-hero)", boxShadow: "var(--shadow-glow)" }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight">Own your finances. Literally.</h2>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">Own your finances. Literally.</h2>
           <p className="mt-4 text-muted-foreground max-w-xl mx-auto">Download CashBook and take back control — no accounts, no servers, no compromise.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button size="lg" className="rounded-full h-12 px-6 gap-2">Get started free <ArrowRight className="h-4 w-4" /></Button>
@@ -375,7 +417,7 @@ function Index() {
         </div>
       </section>
 
-      <footer className="py-10 px-6 border-t border-border text-sm text-muted-foreground">
+      <footer className="py-10 px-4 sm:px-6 border-t border-border text-sm text-muted-foreground">
         <div className="max-w-6xl mx-auto flex flex-wrap justify-between gap-4">
           <div>© 2026 CashBook. Built for privacy.</div>
           <div className="flex gap-6">

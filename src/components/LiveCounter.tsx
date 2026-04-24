@@ -68,7 +68,7 @@ export function LiveCounter() {
   ];
 
   return (
-    <section ref={ref} className="py-24 px-6 border-t border-border relative overflow-hidden">
+    <section ref={ref} className="py-16 sm:py-24 px-4 sm:px-6 border-t border-border relative overflow-hidden">
       <div
         className="pointer-events-none absolute inset-0 opacity-40"
         style={{ background: "radial-gradient(ellipse at center, var(--brand-glow), transparent 60%)" }}
@@ -82,7 +82,7 @@ export function LiveCounter() {
             </span>
             LIVE · UPDATED IN REAL TIME
           </span>
-          <h2 className="mt-6 text-4xl md:text-5xl font-bold tracking-tight">
+          <h2 className="mt-6 text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
             A movement of
             <br />
             <span className="bg-clip-text text-transparent" style={{ backgroundImage: "var(--gradient-text)" }}>
@@ -94,11 +94,11 @@ export function LiveCounter() {
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="mt-10 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {stats.map((s, i) => (
             <div
               key={i}
-              className={`relative p-6 md:p-8 rounded-2xl border ${
+              className={`relative p-4 sm:p-6 md:p-8 rounded-2xl border ${
                 s.highlight ? "border-primary/40 lg:col-span-1" : "border-border"
               }`}
               style={{
@@ -110,7 +110,7 @@ export function LiveCounter() {
                 <s.icon className="h-4 w-4" />
                 <span className="text-xs font-semibold uppercase tracking-wider">{s.label}</span>
               </div>
-              <div className="text-3xl md:text-4xl font-bold tracking-tight tabular-nums">
+              <div className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight tabular-nums break-words">
                 {s.value}
               </div>
               <div className="mt-1 text-xs text-muted-foreground">{s.sub}</div>
