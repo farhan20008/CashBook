@@ -56,13 +56,13 @@ export function AppScreensShowcase() {
   return (
     <section
       ref={sectionRef}
-      className="py-24 px-6 border-t border-border overflow-hidden"
+      className="py-16 sm:py-24 px-4 sm:px-6 border-t border-border overflow-hidden"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
       <div className="max-w-6xl mx-auto">
-        <ScrollReveal className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
+        <ScrollReveal className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
             See it in action.
           </h2>
           <p className="mt-4 text-muted-foreground">
@@ -88,14 +88,14 @@ export function AppScreensShowcase() {
         </div>
 
         {/* Phone frame + description */}
-        <ScrollReveal className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16 justify-center" delay={120}>
+        <ScrollReveal className="flex flex-col lg:flex-row items-center gap-10 sm:gap-12 lg:gap-16 justify-center" delay={120}>
           {/* Phone frame */}
           <div className="relative flex-shrink-0">
             <div
               className="absolute inset-0 blur-3xl opacity-40 -z-10 scale-110"
               style={{ background: "radial-gradient(circle, var(--brand-glow), transparent 65%)" }}
             />
-            <div className="w-[280px] md:w-[300px] rounded-[2.5rem] border-[6px] border-foreground/10 bg-foreground/5 p-2 shadow-2xl">
+            <div className="w-[260px] sm:w-[280px] md:w-[300px] rounded-[2.5rem] border-[6px] border-foreground/10 bg-foreground/5 p-2 shadow-2xl">
               <div className="rounded-[2rem] overflow-hidden bg-background">
                 {/* Notch */}
                 <div className="relative h-7 bg-foreground/5 flex items-center justify-center">

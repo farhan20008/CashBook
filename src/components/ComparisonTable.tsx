@@ -74,14 +74,14 @@ function Cell({ value }: { value: boolean | string }) {
 
 export function ComparisonTable() {
   return (
-    <section className="py-24 px-6 border-t border-border">
+    <section className="py-16 sm:py-24 px-4 sm:px-6 border-t border-border">
       <div className="max-w-5xl mx-auto">
-        <ScrollReveal className="text-center max-w-2xl mx-auto mb-16">
+        <ScrollReveal className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
           <span className="inline-flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20">
             <Sparkles className="h-3 w-3" />
             HOW WE COMPARE
           </span>
-          <h2 className="mt-5 text-4xl md:text-5xl font-bold tracking-tight">
+          <h2 className="mt-5 text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
             Privacy you can{" "}
             <span className="bg-clip-text text-transparent" style={{ backgroundImage: "var(--gradient-text)" }}>
               actually verify.
@@ -94,7 +94,7 @@ export function ComparisonTable() {
 
         {/* Privacy & Offline explainer */}
         <ScrollReveal
-          className="mb-14 rounded-3xl border border-border p-8 md:p-10 grid md:grid-cols-[1.1fr_1fr] gap-10 items-center"
+          className="mb-14 rounded-3xl border border-border p-6 sm:p-8 md:p-10 grid md:grid-cols-[1.1fr_1fr] gap-8 sm:gap-10 items-center"
           style={{ background: "var(--gradient-card)", boxShadow: "var(--shadow-card)" }}
         >
           <div>
@@ -102,7 +102,7 @@ export function ComparisonTable() {
               <WifiOff className="h-3.5 w-3.5" />
               PRIVACY & OFFLINE BY DESIGN
             </div>
-            <h3 className="text-2xl md:text-3xl font-bold tracking-tight">
+            <h3 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight">
               Your money. Your phone. Nothing in between.
             </h3>
             <p className="mt-4 text-muted-foreground leading-relaxed">
@@ -169,11 +169,11 @@ export function ComparisonTable() {
               <ShieldCheck className="h-3 w-3" />
               HOW PRIVACY WORKS
             </span>
-            <h3 className="mt-5 text-3xl md:text-4xl font-bold tracking-tight">
+            <h3 className="mt-5 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight">
               Three steps. Zero servers.
             </h3>
           </div>
-          <ol className="grid md:grid-cols-3 gap-5">
+          <ol className="grid sm:grid-cols-2 md:grid-cols-3 gap-5">
             {[
               { icon: Database, step: "01", title: "Stored locally", desc: "Every transaction is written to an encrypted SQLite file inside CashBook's private app sandbox on your device." },
               { icon: Fingerprint, step: "02", title: "Unlocked by you", desc: "The encryption key lives in your phone's secure enclave and is only released after Face ID, Touch ID, or fingerprint verification." },
@@ -205,8 +205,8 @@ export function ComparisonTable() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border">
-                  <th className="text-left p-5 font-medium text-muted-foreground">Feature</th>
-                  <th className="p-5 min-w-[120px]">
+                  <th className="text-left p-3 sm:p-5 font-medium text-muted-foreground min-w-[180px]">Feature</th>
+                  <th className="p-3 sm:p-5 min-w-[120px]">
                     <div className="flex flex-col items-center gap-1">
                       <div className="inline-flex items-center gap-1.5 font-semibold text-primary">
                         <Sparkles className="h-4 w-4" />
@@ -216,7 +216,7 @@ export function ComparisonTable() {
                     </div>
                   </th>
                   {competitors.map((c) => (
-                    <th key={c} className="p-5 min-w-[100px] font-medium text-muted-foreground">
+                    <th key={c} className="p-3 sm:p-5 min-w-[100px] font-medium text-muted-foreground">
                       {c}
                     </th>
                   ))}
@@ -230,12 +230,12 @@ export function ComparisonTable() {
                       r.highlight ? "bg-primary/[0.03]" : ""
                     }`}
                   >
-                    <td className="p-5 text-left font-medium">{r.feature}</td>
-                    <td className="p-5 text-center bg-primary/5">
+                    <td className="p-3 sm:p-5 text-left font-medium">{r.feature}</td>
+                    <td className="p-3 sm:p-5 text-center bg-primary/5">
                       <Cell value={r.cashbook} />
                     </td>
                     {r.others.map((v, j) => (
-                      <td key={j} className="p-5 text-center">
+                      <td key={j} className="p-3 sm:p-5 text-center">
                         <Cell value={v} />
                       </td>
                     ))}
