@@ -349,10 +349,13 @@ function Index() {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">How it works.</h2>
             <p className="mt-4 text-muted-foreground">Simple to start. Powerful to use. Completely offline.</p>
           </ScrollReveal>
-          <div className="mt-16 relative">
+          <div className="mt-16 relative" ref={howLineRef}>
             <div
               className="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary/60 to-transparent hidden md:block origin-top"
-              style={{ animation: "draw-line 1.6s cubic-bezier(0.65, 0, 0.35, 1) both" }}
+              style={{
+                transform: howLineVisible ? undefined : "scaleY(0)",
+                animation: howLineVisible ? "draw-line 1.6s cubic-bezier(0.65, 0, 0.35, 1) both" : undefined,
+              }}
             />
             <div className="space-y-6">
               {steps.map((s, i) => (
