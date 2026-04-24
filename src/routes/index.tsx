@@ -61,15 +61,15 @@ function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       {/* Nav */}
-      <nav className="fixed top-4 inset-x-0 z-50 px-4">
-        <div className="mx-auto flex h-14 w-full max-w-3xl items-center justify-between rounded-full border border-border bg-popover/80 px-2.5 text-popover-foreground shadow-lg backdrop-blur-xl">
+      <nav className="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-4">
+        <div className="mx-auto flex h-14 w-full max-w-3xl items-center justify-between rounded-full border border-border bg-popover/80 pl-2.5 pr-2 text-popover-foreground shadow-lg backdrop-blur-xl">
           <ScrollReveal id="nav-brand" delay={getNavbarRevealDelay(0)}>
             <a href="#" className="flex items-center gap-2 rounded-full pl-1 pr-3 text-sm font-semibold tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               <span className="grid h-8 w-8 place-items-center rounded-full bg-primary text-primary-foreground">
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
               </span>
               <span>CashBook</span>
-              <span className="text-primary" aria-hidden="true">–</span>
+              <span className="text-primary hidden sm:inline" aria-hidden="true">–</span>
             </a>
           </ScrollReveal>
           <div className="hidden h-8 items-center border-l border-border pl-2 md:flex">
@@ -89,11 +89,46 @@ function Index() {
               </ScrollReveal>
             ))}
           </div>
-          <ScrollReveal id="nav-app-button" delay={getNavbarRevealDelay(navbarItems.length + 1)}>
-            <Button aria-label="Get the app" size="icon" className="h-9 w-9 rounded-full border border-border bg-primary/15 text-primary hover:bg-primary hover:text-primary-foreground">
-              <Bug className="h-4 w-4" aria-hidden="true" />
-            </Button>
-          </ScrollReveal>
+          <div className="flex items-center gap-1.5">
+            <ScrollReveal id="nav-app-button" delay={getNavbarRevealDelay(navbarItems.length + 1)}>
+              <Button aria-label="Get the app" size="icon" className="h-9 w-9 rounded-full border border-border bg-primary/15 text-primary hover:bg-primary hover:text-primary-foreground">
+                <Bug className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </ScrollReveal>
+            <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+              <SheetTrigger asChild>
+                <Button
+                  aria-label="Open menu"
+                  size="icon"
+                  variant="ghost"
+                  className="h-9 w-9 rounded-full border border-border text-foreground md:hidden"
+                >
+                  <Menu className="h-4 w-4" aria-hidden="true" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[80vw] max-w-xs">
+                <SheetHeader>
+                  <SheetTitle>Menu</SheetTitle>
+                </SheetHeader>
+                <nav className="mt-6 flex flex-col gap-1">
+                  {navbarItems.map((item) => (
+                    <a
+                      key={item.id}
+                      href={item.href}
+                      onClick={(event) => handleNavbarAnchorClick(event, item.href)}
+                      className={`rounded-xl px-4 py-3 text-base font-medium transition-colors ${
+                        item.active
+                          ? "bg-primary/15 text-foreground"
+                          : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                      }`}
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </nav>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </nav>
 
