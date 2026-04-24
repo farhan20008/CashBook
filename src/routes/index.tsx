@@ -326,25 +326,37 @@ function Index() {
             <p className="mt-4 text-muted-foreground">Simple to start. Powerful to use. Completely offline.</p>
           </ScrollReveal>
           <div className="mt-16 relative">
-            <div className="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary/40 to-transparent hidden md:block" />
+            <div
+              className="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary/60 to-transparent hidden md:block origin-top"
+              style={{ animation: "draw-line 1.6s cubic-bezier(0.65, 0, 0.35, 1) both" }}
+            />
             <div className="space-y-6">
               {steps.map((s, i) => (
                 <ScrollReveal key={s.title} delay={i * 90} className={`md:grid md:grid-cols-2 md:gap-8 items-center ${i % 2 ? "md:[&>div:first-child]:order-2" : ""}`}>
                   <div className={i % 2 ? "md:text-left" : "md:text-right"}>
                     <div
-                      className="inline-block p-6 rounded-2xl border border-border text-left"
+                      className="step-card inline-block p-6 rounded-2xl border border-border text-left"
                       style={{ background: "var(--gradient-card)" }}
                     >
                       <div className="flex items-center gap-2 text-primary">
-                        <s.icon className="h-5 w-5" />
+                        <s.icon className="step-icon h-5 w-5" />
                         <span className="font-semibold">{s.title}</span>
                       </div>
                       <p className="mt-2 text-sm text-muted-foreground max-w-sm">{s.desc}</p>
                     </div>
                   </div>
                   <div className="hidden md:flex justify-center">
-                    <div className="h-10 w-10 rounded-full bg-primary text-primary-foreground grid place-items-center font-semibold" style={{ boxShadow: "var(--shadow-glow)" }}>
-                      {i + 1}
+                    <div className="relative">
+                      <div
+                        className="absolute -inset-2 rounded-full border border-primary/40 border-dashed"
+                        style={{ animation: "spin-slow 12s linear infinite" }}
+                      />
+                      <div
+                        className="relative h-10 w-10 rounded-full bg-primary text-primary-foreground grid place-items-center font-semibold"
+                        style={{ animation: "glow-pulse 2.4s ease-in-out infinite" }}
+                      >
+                        {i + 1}
+                      </div>
                     </div>
                   </div>
                 </ScrollReveal>
