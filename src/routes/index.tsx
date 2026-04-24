@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { type MouseEvent } from "react";
+import { type MouseEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Shield, Fingerprint, Target, Bell, Palette, Download, Apple, ArrowRight, Sparkles, TrendingUp, CheckCircle2, Lock, Star, Zap, WifiOff, Bug } from "lucide-react";
+import { Shield, Fingerprint, Target, Bell, Palette, Download, Apple, ArrowRight, Sparkles, TrendingUp, CheckCircle2, Lock, Star, Zap, WifiOff, Bug, Menu } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { PhoneMockup } from "@/components/PhoneMockup";
 import { LiveCounter } from "@/components/LiveCounter";
 import { AppScreensShowcase } from "@/components/AppScreensShowcase";
@@ -32,6 +33,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const handleNavbarAnchorClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
     event.preventDefault();
 
@@ -41,14 +43,19 @@ function Index() {
     if (href === "#") {
       window.history.pushState(null, "", window.location.pathname);
       window.scrollTo({ top: 0, behavior });
+      setMobileMenuOpen(false);
       return;
     }
 
     const section = document.getElementById(href.slice(1));
-    if (!section) return;
+    if (!section) {
+      setMobileMenuOpen(false);
+      return;
+    }
 
     window.history.pushState(null, "", href);
     section.scrollIntoView({ behavior, block: "start" });
+    setMobileMenuOpen(false);
   };
 
   return (
