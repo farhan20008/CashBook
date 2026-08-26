@@ -489,7 +489,8 @@ function Index() {
         </div>
 
         <div
-          className="max-w-4xl mx-auto rounded-3xl p-8 sm:p-12 md:p-16 text-center border border-primary/30"
+          id="get-app"
+          className="scroll-mt-24 max-w-4xl mx-auto rounded-3xl p-8 sm:p-12 md:p-16 text-center border border-primary/30"
           style={{ background: "var(--gradient-hero)", boxShadow: "var(--shadow-glow)" }}
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">Own your finances. Literally.</h2>
