@@ -241,20 +241,26 @@ function Index() {
 
             <div className="mt-8 sm:mt-10 flex flex-wrap gap-3 justify-center lg:justify-start">
               <Button
+                asChild
                 size="lg"
                 className="rounded-full h-12 sm:h-14 px-6 sm:px-7 gap-2 text-sm sm:text-base font-semibold"
                 style={{ boxShadow: "var(--shadow-glow)" }}
               >
-                <Apple className="h-5 w-5" />
-                Download for iOS
+                <a href="#get-app">
+                  <Apple className="h-5 w-5" />
+                  Download for iOS
+                </a>
               </Button>
               <Button
+                asChild
                 size="lg"
                 variant="secondary"
                 className="rounded-full h-12 sm:h-14 px-6 sm:px-7 gap-2 text-sm sm:text-base font-semibold border border-border"
               >
-                <Download className="h-5 w-5" />
-                Get on Google Play
+                <a href="#get-app">
+                  <Download className="h-5 w-5" />
+                  Get on Google Play
+                </a>
               </Button>
             </div>
 
