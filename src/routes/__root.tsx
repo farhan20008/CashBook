@@ -31,6 +31,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "google-site-verification", content: "u0RPFRJDN7wzSCJ7SbOKutTgEKAdISM5xyq8EbxxdqA" },
       { title: "cashbook" },
       { name: "description", content: "master your money, keep it absolute!" },
       { name: "author", content: "Lovable" },
