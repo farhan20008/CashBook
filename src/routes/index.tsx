@@ -28,6 +28,44 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "CashBook — Offline-first personal finance, refined." },
       { name: "description", content: "A beautifully minimal, privacy-first finance app. Track income, expenses and goals — all stored locally on your device." },
+      { property: "og:title", content: "CashBook — Offline-first personal finance" },
+      {
+        property: "og:description",
+        content:
+          "Track income, expenses and savings goals fully offline. CashBook keeps every transaction in an encrypted SQLite database on your device, unlocked by Face ID or Touch ID — no accounts, no cloud sync, no tracking.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://yourcashbook.lovable.app/" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "CashBook — Offline-first personal finance" },
+      {
+        name: "twitter:description",
+        content:
+          "Track income, expenses and savings goals fully offline. Encrypted on-device storage, biometric lock, zero cloud sync.",
+      },
+    ],
+    links: [{ rel: "canonical", href: "https://yourcashbook.lovable.app/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: "CashBook",
+          applicationCategory: "FinanceApplication",
+          operatingSystem: "iOS, Android",
+          description:
+            "Offline-first personal finance app that stores income, expenses and savings goals in an encrypted on-device database, locked behind biometrics.",
+          url: "https://yourcashbook.lovable.app/",
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: "4.9",
+            bestRating: "5",
+            ratingCount: "12000",
+          },
+        }),
+      },
     ],
   }),
 });
@@ -203,20 +241,26 @@ function Index() {
 
             <div className="mt-8 sm:mt-10 flex flex-wrap gap-3 justify-center lg:justify-start">
               <Button
+                asChild
                 size="lg"
                 className="rounded-full h-12 sm:h-14 px-6 sm:px-7 gap-2 text-sm sm:text-base font-semibold"
                 style={{ boxShadow: "var(--shadow-glow)" }}
               >
-                <Apple className="h-5 w-5" />
-                Download for iOS
+                <a href="#get-app">
+                  <Apple className="h-5 w-5" />
+                  Download for iOS
+                </a>
               </Button>
               <Button
+                asChild
                 size="lg"
                 variant="secondary"
                 className="rounded-full h-12 sm:h-14 px-6 sm:px-7 gap-2 text-sm sm:text-base font-semibold border border-border"
               >
-                <Download className="h-5 w-5" />
-                Get on Google Play
+                <a href="#get-app">
+                  <Download className="h-5 w-5" />
+                  Get on Google Play
+                </a>
               </Button>
             </div>
 
@@ -445,7 +489,8 @@ function Index() {
         </div>
 
         <div
-          className="max-w-4xl mx-auto rounded-3xl p-8 sm:p-12 md:p-16 text-center border border-primary/30"
+          id="get-app"
+          className="scroll-mt-24 max-w-4xl mx-auto rounded-3xl p-8 sm:p-12 md:p-16 text-center border border-primary/30"
           style={{ background: "var(--gradient-hero)", boxShadow: "var(--shadow-glow)" }}
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">Own your finances. Literally.</h2>
