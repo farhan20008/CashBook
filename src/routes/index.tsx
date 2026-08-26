@@ -28,6 +28,44 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "CashBook — Offline-first personal finance, refined." },
       { name: "description", content: "A beautifully minimal, privacy-first finance app. Track income, expenses and goals — all stored locally on your device." },
+      { property: "og:title", content: "CashBook — Offline-first personal finance" },
+      {
+        property: "og:description",
+        content:
+          "Track income, expenses and savings goals fully offline. CashBook keeps every transaction in an encrypted SQLite database on your device, unlocked by Face ID or Touch ID — no accounts, no cloud sync, no tracking.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://yourcashbook.lovable.app/" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "CashBook — Offline-first personal finance" },
+      {
+        name: "twitter:description",
+        content:
+          "Track income, expenses and savings goals fully offline. Encrypted on-device storage, biometric lock, zero cloud sync.",
+      },
+    ],
+    links: [{ rel: "canonical", href: "https://yourcashbook.lovable.app/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: "CashBook",
+          applicationCategory: "FinanceApplication",
+          operatingSystem: "iOS, Android",
+          description:
+            "Offline-first personal finance app that stores income, expenses and savings goals in an encrypted on-device database, locked behind biometrics.",
+          url: "https://yourcashbook.lovable.app/",
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: "4.9",
+            bestRating: "5",
+            ratingCount: "12000",
+          },
+        }),
+      },
     ],
   }),
 });

@@ -146,6 +146,9 @@ export function AppScreensShowcase() {
               {screens.map((_, i) => (
                 <button
                   key={i}
+                  type="button"
+                  aria-label={`View screen ${i + 1}: ${screens[i].label}`}
+                  aria-current={active === i}
                   onClick={() => setActive(i)}
                   className={`h-2 rounded-full transition-all ${
                     active === i ? "w-8 bg-primary" : "w-2 bg-muted-foreground/30"
